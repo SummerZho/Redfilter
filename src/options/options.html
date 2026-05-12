@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RedFilter 设置</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <h1>🔴 RedFilter <span>设置</span></h1>
+    </header>
+
+    <main class="main">
+      <!-- 全局开关 -->
+      <section class="card">
+        <div class="card-title">插件开关</div>
+        <label class="toggle-row">
+          <span>启用内容过滤</span>
+          <label class="toggle-wrap">
+            <input type="checkbox" id="globalToggle" />
+            <span class="toggle-slider"></span>
+          </label>
+        </label>
+      </section>
+
+      <!-- 批量导入 -->
+      <section class="card">
+        <div class="card-title">添加关键词</div>
+        <div class="add-row">
+          <input type="text" id="keywordInput" placeholder="输入关键词，回车添加" />
+          <button id="addBtn" class="btn-primary">添加</button>
+        </div>
+        <div class="batch-area">
+          <textarea id="batchInput" placeholder="批量导入：每行一个关键词" rows="4"></textarea>
+          <button id="batchBtn" class="btn-secondary">批量导入</button>
+        </div>
+      </section>
+
+      <!-- 预置词包 -->
+      <section class="card">
+        <div class="card-title">推荐词包（一键启用）</div>
+        <div class="preset-list" id="presetList"></div>
+      </section>
+
+      <!-- 关键词列表 -->
+      <section class="card">
+        <div class="card-title">
+          当前词库
+          <span id="kwCount" class="badge">0</span>
+          <button id="clearAllBtn" class="btn-danger-sm">清空全部</button>
+        </div>
+        <div class="search-row">
+          <input type="text" id="searchInput" placeholder="搜索关键词…" />
+        </div>
+        <ul id="keywordList" class="keyword-list"></ul>
+      </section>
+
+      <!-- AI 配置（服务商 + API Key，供语义过滤和信息流分析共用） -->
+      <section class="card">
+        <div class="card-title">AI 配置</div>
+        <p class="ai-hint">选择服务商并填入 API Key，供 AI 语义过滤和信息流分析共用</p>
+
+        <!-- Provider tabs -->
+        <div class="provider-tabs" id="providerTabs">
+          <button class="provider-tab" data-provider="gemini">Gemini</button>
+          <button class="provider-tab" data-provider="claude">Claude</button>
+          <button class="provider-tab" data-provider="deepseek">DeepSeek</button>
+          <button class="provider-tab" data-provider="openai">OpenAI</button>
+          <button class="provider-tab" data-provider="custom">自定义</button>
+        </div>
+
+        <!-- Model selector -->
+        <div class="ai-row" id="modelRow">
+          <span class="ai-label">模型</span>
+          <select id="aiModel" class="ai-select"></select>
+          <input type="text" id="aiModelCustom" class="ai-input" placeholder="模型名称" style="display:none" />
+        </div>
+
+        <!-- Base URL (custom only) -->
+        <div class="ai-row" id="baseUrlRow" style="display:none">
+          <span class="ai-label">Base URL</span>
+          <input type="text" id="aiBaseUrl" class="ai-input" placeholder="https://your-endpoint.com" />
+        </div>
+
+        <!-- API Key -->
+        <div class="ai-row">
+          <span class="ai-label">API Key</span>
+          <div class="api-key-row" style="flex:1">
+            <input type="password" id="aiApiKey" class="api-key-input"
+                   placeholder="粘贴 API Key"
+                   autocomplete="off" spellcheck="false" />
+            <button id="showKeyBtn" class="btn-secondary btn-icon" title="显示/隐藏 Key">&#128065;</button>
+            <button id="testAiBtn" class="btn-secondary">测试连接</button>
+          </div>
+        </div>
+        <p id="aiKeyStatus" class="ai-status-text"></p>
+      </section>
+
+      <!-- AI 语义过滤（独立开关 + 意图描述） -->
+      <section class="card">
+        <div class="card-title">
+          AI 语义过滤
+          <label class="toggle-wrap ai-toggle">
+            <input type="checkbox" id="aiToggle" />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <p class="ai-hint">对关键词未命中的帖子进行 AI 语义判断（需先在 AI 配置中填入 API Key）</p>
+        <div id="aiFilterConfig" hidden>
+          <p class="ai-hint" style="margin-top:4px">描述不想看的内容主题（留空则使用默认判断）</p>
+          <textarea id="aiIntent" rows="3" placeholder="例：求职焦虑、秋招面经、裁员压力、内卷比较…"></textarea>
+        </div>
+      </section>
+
+      <!-- 信息流分析 -->
+      <section class="card">
+        <div class="card-title">
+          信息流分析
+          <button id="analyzeFeedBtn" class="btn-primary-sm">分析信息流</button>
+        </div>
+        <p class="ai-hint">自动扫描当前小红书页面内容，识别主题聚类与情感倾向，生成推荐屏蔽词包</p>
+        <div id="analyzeStatus" class="analyze-status" hidden></div>
+        <div id="analyzeResult" class="analyze-result" hidden></div>
+      </section>
+
+      <!-- 统计 -->
+      <section class="card">
+        <div class="card-title">
+          过滤统计
+          <button id="resetStatsBtn" class="btn-danger-sm">清零</button>
+        </div>
+        <div id="statsArea" class="stats-area">加载中…</div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

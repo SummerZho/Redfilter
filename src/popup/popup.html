@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>RedFilter</title>
+<link href="popup.css" rel="stylesheet">
+</head>
+<body>
+<header class="hd">
+  <div class="logo">
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <rect x="2" y="2" width="16" height="16" rx="4" stroke="var(--brand)" stroke-width="1.5"/>
+      <path d="M6 7h8M6 10h5" stroke="var(--brand)" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M12 13l2-2-2-2" stroke="var(--brand)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    RedFilter
+  </div>
+  <label class="tgl" aria-label="全局开关">
+    <input type="checkbox" id="globalToggle">
+    <span class="tgl-t"></span>
+  </label>
+</header>
+
+<div class="stat" id="statBar">本页已过滤 <strong id="pageHit">0</strong> 条 &nbsp;·&nbsp; 累计 <strong id="totalHit">0</strong> 条</div>
+
+<div class="add-area">
+  <div class="row">
+    <input class="inp" id="addInput" placeholder="输入屏蔽词，回车添加" autocomplete="off" list="historyList" aria-label="添加屏蔽词">
+    <datalist id="historyList"></datalist>
+    <button class="add-btn" id="addBtn" aria-label="添加">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</div>
+
+<div class="kw-section">
+  <div class="kw-hd">
+    <span class="sec-lbl">已添加词语</span>
+    <a href="#" id="openOptions" class="link">管理全部</a>
+  </div>
+  <div class="tags" id="tagList" role="list" aria-label="屏蔽词列表"></div>
+  <div class="empty" id="emptyState" hidden>
+    还没有屏蔽词 &nbsp;<a href="#" class="link" id="openPacks">导入推荐词包</a>
+  </div>
+</div>
+
+<script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+/**
+ * filter.css — 模糊遮罩样式（通过 manifest content_scripts.css 注入）
+ *
+ * 不使用 display:none / visibility:hidden / height:0：
+ * 小红书虚拟滚动通过检测卡片尺寸决定是否重注入节点，
+ * 改变这些属性会导致同一 slot 出现重复节点。
+ *
+ * position 不在此处强制覆盖，由 JS 按需设置（仅 static 元素加 relative）。
+ * absolute 定位的卡片（瀑布流）无需修改，::after 也能正确锚定。
+ */
+
+/* ── 被过滤卡片 ── */
+[data-rf-filtered="true"] {
+  /* 防止懒加载卡片内容未渲染时高度为 0，导致遮罩不可见 */
+  min-height: 60px;
+}
+
+[data-rf-filtered="true"] > * {
+  filter: blur(5px) !important;
+  user-select: none !important;
+  pointer-events: none !important;
+}
+
+/* ── 遮罩层：显示过滤原因，点击可揭示 ── */
+[data-rf-filtered="true"]::after {
+  content: attr(data-rf-reason);
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.22);
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.7;
+  text-align: center;
+  white-space: pre-wrap;
+  word-break: break-word;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+  cursor: pointer;
+}
+
+/* ── 用户点击遮罩后：恢复正常显示 ── */
+[data-rf-filtered="true"][data-rf-revealed] > * {
+  filter: none !important;
+  user-select: auto !important;
+  pointer-events: auto !important;
+}
+
+[data-rf-filtered="true"][data-rf-revealed]::after {
+  display: none !important;
+}
